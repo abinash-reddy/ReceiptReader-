@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0B1120;
+  --surface: #131C31;
+  --foreground: #F8FAFC;
+  --secondary-text: #94A3B8;
+  --accent-indigo: #6366F1;
+  --accent-sky: #38BDF8;
+  --accent-emerald: #34D399;
+  --accent-amber: #FBBF24;
+  --accent-rose: #FB7185;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--secondary-text);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+.glass-panel {
+  background: rgba(19, 28, 49, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  box-shadow:
+    0 20px 48px -20px rgba(2, 6, 23, 0.75),
+    inset 0 1px 0 rgba(248, 250, 252, 0.05);
+}
+
+.glass-panel-glow:hover {
+  border-color: rgba(56, 189, 248, 0.32);
+  box-shadow:
+    0 22px 54px -18px rgba(2, 6, 23, 0.8),
+    0 0 24px -8px rgba(99, 102, 241, 0.25);
+}
+
+.mesh-bg {
+  background-color: #0B1120;
+  background-image:
+    radial-gradient(at 15% 10%, rgba(99, 102, 241, 0.14) 0px, transparent 48%),
+    radial-gradient(at 85% 12%, rgba(56, 189, 248, 0.10) 0px, transparent 46%),
+    radial-gradient(at 78% 82%, rgba(52, 211, 153, 0.05) 0px, transparent 46%),
+    radial-gradient(at 20% 85%, rgba(19, 28, 49, 0.85) 0px, transparent 52%);
+}
+
+@keyframes scanBeam {
+  0% {
+    transform: translateY(0%);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(100%);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0%);
+    opacity: 0.35;
+  }
+}
+
+.animate-scan-beam {
+  animation: scanBeam 2.4s ease-in-out infinite;
+}

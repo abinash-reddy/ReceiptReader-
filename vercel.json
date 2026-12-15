@@ -1,0 +1,20 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "crons": [
+    {
+      "path": "/api/cron/daily-monitor",
+      "schedule": "0 8 * * *"
+    }
+  ],
+  "functions": {
+    "src/app/api/scan-receipt/route.ts": {
+      "maxDuration": 60
+    },
+    "src/app/api/generate-claim/route.ts": {
+      "maxDuration": 45
+    },
+    "src/app/api/cron/daily-monitor/route.ts": {
+      "maxDuration": 60
+    }
+  }
+}
